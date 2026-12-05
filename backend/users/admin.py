@@ -1,3 +1,16 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
 
-# Register your models here.
+from .models import User
+
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    list_display = ('username', 'email', 'role', 'telephone', 'is_active')
+    list_filter = ('role', 'is_active')
+    fieldsets = UserAdmin.fieldsets + (
+        ('SmartParcel', {'fields': ('role', 'telephone')}),
+    )
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ('SmartParcel', {'fields': ('role', 'telephone')}),
+    )
