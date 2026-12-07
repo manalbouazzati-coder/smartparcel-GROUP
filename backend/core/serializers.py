@@ -1,5 +1,8 @@
 from rest_framework import serializers
-from .models import Commande, Colis, Client, Commercant, Hub, Livreur, Vehicule
+from .models import (
+    Commande, Colis, Client, Commercant, Hub, Livreur, Vehicule,
+    Tournee, AffectationTournee,
+)
 
 
 class CommandeSerializer(serializers.ModelSerializer):
@@ -41,4 +44,16 @@ class LivreurSerializer(serializers.ModelSerializer):
 class VehiculeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Vehicule
+        fields = '__all__'
+
+
+class TourneeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tournee
+        fields = '__all__'
+
+
+class AffectationTourneeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AffectationTournee
         fields = '__all__'

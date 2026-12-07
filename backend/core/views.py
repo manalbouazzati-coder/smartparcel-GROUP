@@ -1,9 +1,13 @@
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
-from .models import Commande, Colis, Client, Commercant, Hub, Livreur, Vehicule
+from .models import (
+    Commande, Colis, Client, Commercant, Hub, Livreur, Vehicule,
+    Tournee, AffectationTournee,
+)
 from .serializers import (
     CommandeSerializer, ColisSerializer, ClientSerializer, CommercantSerializer,
     HubSerializer, LivreurSerializer, VehiculeSerializer,
+    TourneeSerializer, AffectationTourneeSerializer,
 )
 
 
@@ -46,4 +50,16 @@ class LivreurListAPIView(generics.ListCreateAPIView):
 class VehiculeListAPIView(generics.ListCreateAPIView):
     queryset = Vehicule.objects.all()
     serializer_class = VehiculeSerializer
+    permission_classes = [AllowAny]
+
+
+class TourneeListAPIView(generics.ListCreateAPIView):
+    queryset = Tournee.objects.all()
+    serializer_class = TourneeSerializer
+    permission_classes = [AllowAny]
+
+
+class AffectationTourneeListAPIView(generics.ListCreateAPIView):
+    queryset = AffectationTournee.objects.all()
+    serializer_class = AffectationTourneeSerializer
     permission_classes = [AllowAny]
