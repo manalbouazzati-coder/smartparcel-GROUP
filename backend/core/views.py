@@ -1,7 +1,10 @@
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
-from .models import Commande, Colis, Client, Commercant
-from .serializers import CommandeSerializer, ColisSerializer, ClientSerializer, CommercantSerializer
+from .models import Commande, Colis, Client, Commercant, Hub, Livreur, Vehicule
+from .serializers import (
+    CommandeSerializer, ColisSerializer, ClientSerializer, CommercantSerializer,
+    HubSerializer, LivreurSerializer, VehiculeSerializer,
+)
 
 
 class CommandeListAPIView(generics.ListCreateAPIView):
@@ -25,4 +28,22 @@ class ClientListAPIView(generics.ListCreateAPIView):
 class CommercantListAPIView(generics.ListCreateAPIView):
     queryset = Commercant.objects.all()
     serializer_class = CommercantSerializer
+    permission_classes = [AllowAny]
+
+
+class HubListAPIView(generics.ListCreateAPIView):
+    queryset = Hub.objects.all()
+    serializer_class = HubSerializer
+    permission_classes = [AllowAny]
+
+
+class LivreurListAPIView(generics.ListCreateAPIView):
+    queryset = Livreur.objects.all()
+    serializer_class = LivreurSerializer
+    permission_classes = [AllowAny]
+
+
+class VehiculeListAPIView(generics.ListCreateAPIView):
+    queryset = Vehicule.objects.all()
+    serializer_class = VehiculeSerializer
     permission_classes = [AllowAny]

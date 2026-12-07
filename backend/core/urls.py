@@ -4,6 +4,9 @@ from .views import (
     ColisListAPIView,
     ClientListAPIView,
     CommercantListAPIView,
+    HubListAPIView,
+    LivreurListAPIView,
+    VehiculeListAPIView,
 )
 
 urlpatterns = [
@@ -11,4 +14,7 @@ urlpatterns = [
     path('colis/', ColisListAPIView.as_view(), name='liste-colis'),
     path('clients/', ClientListAPIView.as_view(), name='liste-clients'),
     path('commercants/', CommercantListAPIView.as_view(), name='liste-commercants'),
+    path('hubs/', HubListAPIView.as_view(), name='liste-hubs'),
+    path('livreurs/', LivreurListAPIView.as_view(), name='liste-livreurs'),
+    path('vehicules/', VehiculeListAPIView.as_view(), name='liste-vehicules'),
 ]
